@@ -1,0 +1,139 @@
+/* Jira Timesheet Dashboard — custom styles layered on top of Bootstrap 5. */
+
+body {
+    font-size: 0.95rem;
+}
+
+/* ---- Stat cards ---------------------------------------------------------- */
+.stat-card .stat-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+.stat-card .display-6 {
+    font-size: 2rem;
+}
+
+/* ---- Sticky, scrollable report tables ----------------------------------- */
+.sticky-table-wrap {
+    max-height: 70vh;
+    overflow: auto;
+}
+
+table.timesheet {
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    white-space: nowrap;
+}
+
+/* Sticky header row */
+table.timesheet thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--bs-primary);
+    color: #fff;
+    font-weight: 600;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Sticky first column (ticket) */
+table.timesheet tbody th.sticky-col,
+table.timesheet tfoot th.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--bs-body-bg);
+}
+table.timesheet thead th.sticky-col {
+    left: 0;
+    z-index: 4;
+}
+
+/* Alternate row colours */
+table.timesheet tbody tr:nth-child(odd) td,
+table.timesheet tbody tr:nth-child(odd) th.sticky-col {
+    background: var(--bs-tertiary-bg);
+}
+table.timesheet tbody tr:hover td,
+table.timesheet tbody tr:hover th.sticky-col {
+    background: var(--bs-primary-bg-subtle);
+}
+
+/* Highlight today's column / row */
+table.timesheet .is-today {
+    background: var(--bs-warning-bg-subtle) !important;
+}
+table.timesheet thead th.is-today {
+    background: #b88600 !important;
+}
+
+/* Totals */
+table.timesheet tfoot th,
+table.timesheet tfoot td {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background: var(--bs-secondary-bg);
+    font-weight: 700;
+    border-top: 2px solid var(--bs-border-color);
+}
+table.timesheet tfoot th.sticky-col {
+    z-index: 3;
+}
+
+table.timesheet td,
+table.timesheet th {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--bs-border-color-translucent);
+}
+.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Small date shown beneath each weekday header */
+table.timesheet thead th .day-date {
+    font-size: 0.72rem;
+    font-weight: 400;
+    opacity: 0.85;
+    margin-top: 0.1rem;
+}
+.zero {
+    color: var(--bs-secondary-color);
+}
+
+/* Ticket key / summary linking out to Jira */
+a.ticket-link {
+    color: var(--bs-link-color);
+    text-decoration: none;
+}
+a.ticket-link:hover,
+a.ticket-link:focus-visible {
+    color: var(--bs-link-hover-color);
+    text-decoration: underline;
+}
+
+/* Secondary line (the summary beneath the key in the weekly view) keeps the
+   muted tone for hierarchy but still reads as a link on hover / keyboard focus. */
+a.ticket-link.ticket-link-sub {
+    color: inherit;
+}
+a.ticket-link.ticket-link-sub:hover,
+a.ticket-link.ticket-link-sub:focus-visible {
+    color: var(--bs-link-hover-color);
+    text-decoration: underline;
+}
+
+/* Monthly date group headers */
+table.timesheet tr.date-group th {
+    background: var(--bs-info-bg-subtle);
+    color: var(--bs-emphasis-color);
+    font-weight: 600;
+}
